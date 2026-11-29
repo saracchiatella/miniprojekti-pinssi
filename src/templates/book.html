@@ -26,6 +26,9 @@
     <label for="year">Julkaisuvuosi:*</label>
     <input type="text" name="year" id="year" value="{{ book.year if book else '' }}" required>
 
+    <label for="edition">Painos:</label>
+    <input type="text" name="edition" id="edition" value="{{ book.edition if book else '' }}" maxlength="100">
+
     <label for="volume">Osa:</label>
     <input type="text" name="volume" id="volume" value="{{ book.volume if book else '' }}" maxlength="100">
 

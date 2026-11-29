@@ -2,8 +2,8 @@
 
 {% block content %}
 
-<h3>Poistetaanko seuraavat lähdetietueet?</h3>
-<form action"{{ url_for('remove_references')" }} method="post">
+<h2>Poistetaanko seuraavat lähdetietueet?</h2>
+<form action="{{ url_for('remove_references') }}" method="post">
     <table>
         {% for reference in references %}
         <tr>

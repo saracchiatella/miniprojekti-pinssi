@@ -2,7 +2,7 @@
 
 {% block content %}
 
-<h2>Lisää uusi artikkeliviite</h2>
+<h2>Lisää uusi konferenssijulkaisuviite</h2>
 
 <p>Tähdellä * merkityt kohdat ovat pakollisia.</p>
 
@@ -17,11 +17,14 @@
     <label for="title">Artikkelin nimi:*</label>
     <input type="text" name="title" id="title" value="{{ inproceedings.title if inproceedings else '' }}" maxlength="100" required>
 
-    <label for="journal">Julkaisun nimi:*</label>
-    <input type="text" name="journal" id="journal" value="{{ inproceedings.journal if inproceedings else '' }}" maxlength="100" required>
+    <label for="booktitle">Konferenssin nimi:*</label>
+    <input type="text" name="booktitle" id="booktitle" value="{{ inproceedings.booktitle if inproceedings else '' }}" maxlength="100" required>
 
     <label for="year">Julkaisuvuosi:*</label>
     <input type="text" name="year" id="year" value="{{ inproceedings.year if inproceedings else '' }}" required>
+
+    <label for="editor">Toimittaja:</label>
+    <input type="text" name="editor" id="editor" value="{{ inproceedings.editor if inproceedings else '' }}" maxlength="100">
 
     <label for="volume">Osa:</label>
     <input type="text" name="volume" id="volume" value="{{ inproceedings.volume if inproceedings else '' }}" maxlength="100">
@@ -29,26 +32,29 @@
     <label for="number">Numero:</label>
     <input type="text" name="number" id="number" value="{{ inproceedings.number if inproceedings else '' }}">
 
+    <label for="series">Sarja:</label>
+    <input type="text" name="series" id="series" value="{{ inproceedings.series if inproceedings else '' }}">
+
     <label for="pages">Sivut:</label>
     <input type="text" name="pages" id="pages" value="{{ inproceedings.pages if inproceedings else '' }}" maxlength="100">
 
     <label for="month">Kuukausi:</label>
     <input type="text" name="month" id="month" value="{{ inproceedings.month if inproceedings else '' }}">
 
+    <label for="address">Julkaisupaikka:</label>
+    <input type="text" name="address" id="address" value="{{ inproceedings.address if inproceedings else '' }}" maxlength="100">
+
+    <label for="organization">Järjestäjä:</label>
+    <input type="text" name="organization" id="organization" value="{{ inproceedings.organization if inproceedings else '' }}" maxlength="100">
+
+    <label for="publisher">Julkaisija:</label>
+    <input type="text" name="publisher" id="publisher" value="{{ inproceedings.publisher if inproceedings else '' }}" maxlength="100">
+
     <label for="note">Lisätiedot:</label>
     <textarea name="note" id="note" value="{{ inproceedings.note if inproceedings else '' }}" rows="6" maxlength="1000"></textarea>
 
-    <label for="doi">DOI:</label>
-    <input type="text" name="doi" id="doi" value="{{ inproceedings.doi if inproceedings else '' }}" maxlength="100">
-
-    <label for="issn">ISSN:</label>
-    <input type="text" name="issn" id="issn" value="{{ inproceedings.issn if inproceedings else '' }}">
-
-    <label for="zblnumber">ZBL-numero:</label>
-    <input type="text" name="zblnumber" id="zblnumber" value="{{ inproceedings.zblnumber if inproceedings else '' }}">
-
-    <label for="eprint">Eprint:</label>
-    <input type="text" name="eprint" id="eprint" value="{{ inproceedings.eprint if inproceedings else '' }}">
+    <label for="annote">Annotaatio:</label>
+    <textarea name="annote" id="annote" value="{{ inproceedings.annote if inproceedings else '' }}" rows="6" maxlength="1000"></textarea>
 
     <div></div>
     <button type="submit">

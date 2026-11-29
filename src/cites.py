@@ -151,3 +151,16 @@ def get_references():
         })
 
     return references
+
+def remove_references(chosen_references):
+    allowed_tables = {"book", "article", "inproceedings"}
+
+    for reference in chosen_references:
+        table = reference["type"]
+        if table not in allowed_tables:
+            continue
+
+        sql = text(f"DELETE FROM {table} WHERE id = :id")
+        db.session.execute(sql, {"id": reference["data"][0]})
+
+    db.session.commit()

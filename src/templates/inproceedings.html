@@ -7,8 +7,9 @@
 <p>Tähdellä * merkityt kohdat ovat pakollisia.</p>
 
 <form action="{{ url_for('inproceedings') }}" method="post" class="reference-form">
-
-    <input type="hidden" name="id" value="{{ inproceedings.id }}">
+    {% if inproceedings %}
+        <input type="hidden" name="id" value="{{ inproceedings.id }}">
+    {% endif %}
 
     <label for="author">Tekijä:*</label>
     <input type="text" name="author" id="author" value="{{ inproceedings.author if inproceedings else '' }}" maxlength="100" required>

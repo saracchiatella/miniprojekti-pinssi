@@ -8,44 +8,46 @@
 
 <form action="{{ url_for('article') }}" method="post" class="reference-form">
 
+    <input type="hidden" name="id" value="{{ article.id }}">
+
     <label for="author">Tekijä:*</label>
-    <input type="text" name="author" id="author" maxlength="100" required>
+    <input type="text" name="author" id="author" value="{{ article.author if article else '' }}" maxlength="100" required>
 
     <label for="title">Artikkelin nimi:*</label>
-    <input type="text" name="title" id="title" maxlength="100" required>
+    <input type="text" name="title" id="title" value="{{ article.title if article else '' }}" maxlength="100" required>
 
     <label for="journal">Julkaisun nimi:*</label>
-    <input type="text" name="journal" id="journal" maxlength="100" required>
+    <input type="text" name="journal" id="journal" value="{{ article.journal if article else '' }}" maxlength="100" required>
 
     <label for="year">Julkaisuvuosi:*</label>
-    <input type="text" name="year" id="year" required>
+    <input type="text" name="year" id="year" value="{{ article.year if article else '' }}" required>
 
     <label for="volume">Osa:</label>
-    <input type="text" name="volume" id="volume" maxlength="100">
+    <input type="text" name="volume" id="volume" value="{{ article.volume if article else '' }}" maxlength="100">
 
     <label for="number">Numero:</label>
-    <input type="text" name="number" id="number">
+    <input type="text" name="number" id="number" value="{{ article.number if article else '' }}">
 
     <label for="pages">Sivut:</label>
-    <input type="text" name="pages" id="pages" maxlength="100">
+    <input type="text" name="pages" id="pages" value="{{ article.pages if article else '' }}" maxlength="100">
 
     <label for="month">Kuukausi:</label>
-    <input type="text" name="month" id="month">
+    <input type="text" name="month" id="month" value="{{ article.month if article else '' }}">
 
     <label for="note">Lisätiedot:</label>
-    <textarea name="note" id="note" rows="6" maxlength="1000"></textarea>
+    <textarea name="note" id="note" value="{{ article.note if article else '' }}" rows="6" maxlength="1000"></textarea>
 
     <label for="doi">DOI:</label>
-    <input type="text" name="doi" id="doi" maxlength="100">
+    <input type="text" name="doi" id="doi" value="{{ article.doi if article else '' }}" maxlength="100">
 
     <label for="issn">ISSN:</label>
-    <input type="text" name="issn" id="issn">
+    <input type="text" name="issn" id="issn" value="{{ article.issn if article else '' }}">
 
     <label for="zblnumber">ZBL-numero:</label>
-    <input type="text" name="zblnumber" id="zblnumber">
+    <input type="text" name="zblnumber" id="zblnumber" value="{{ article.zblnumber if article else '' }}">
 
     <label for="eprint">Eprint:</label>
-    <input type="text" name="eprint" id="eprint">
+    <input type="text" name="eprint" id="eprint" value="{{ article.eprint if article else '' }}">
 
     <div></div>
     <button type="submit">

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>Poistetaanko seuraavat lähdetietueet?</h3>
+<form action"{{ url_for('remove_references')" }} method="post">
+    <table>
+        {% for reference in references %}
+        <tr>
+            <td>
+                {{ reference.type }}: {{ reference.data.author }} - {{ reference.data.title }}
+            </td>
+        </tr>
+    {% endfor %}
+    </table>
+    <p class="right">
+        <button type="submit">Poista</button>
+    </p>
+</form>
+<a href="{{ url_for('references') }}">Peruuta</a>
+{% endblock %}

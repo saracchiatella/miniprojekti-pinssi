@@ -8,44 +8,46 @@
 
 <form action="{{ url_for('book') }}" method="post" class="reference-form">
 
+    <input type="hidden" name="id" value="{{ book.id }}">
+
     <label for="author">Tekijä:*</label>
-    <input type="text" name="author" id="author" maxlength="100" required>
+    <input type="text" name="author" id="author" value="{{ book.author if book else '' }}" maxlength="100" required>
 
     <label for="editor">Toimittaja:</label>
-    <input type="text" name="editor" id="editor" maxlength="100">
+    <input type="text" name="editor" id="editor" value="{{ book.editor if book else '' }}" maxlength="100">
 
     <label for="title">Kirjan nimi:*</label>
-    <input type="text" name="title" id="title" maxlength="100" required>
+    <input type="text" name="title" id="title" value="{{ book.title if book else '' }}" maxlength="100" required>
 
     <label for="publisher">Julkaisija:*</label>
-    <input type="text" name="publisher" id="publisher" maxlength="100" required>
+    <input type="text" name="publisher" id="publisher" value="{{ book.publisher if book else '' }}" maxlength="100" required>
 
     <label for="year">Julkaisuvuosi:*</label>
-    <input type="text" name="year" id="year" required>
+    <input type="text" name="year" id="year" value="{{ book.year if book else '' }}" required>
 
     <label for="volume">Osa:</label>
-    <input type="text" name="volume" id="volume" maxlength="100">
+    <input type="text" name="volume" id="volume" value="{{ book.volume if book else '' }}" maxlength="100">
 
     <label for="number">Numero:</label>
-    <input type="text" name="number" id="number">
+    <input type="text" name="number" id="number" value="{{ book.number if book else '' }}">
 
     <label for="pages">Sivut:</label>
-    <input type="text" name="pages" id="pages" maxlength="100">
+    <input type="text" name="pages" id="pages" value="{{ book.pages if book else '' }}" maxlength="100">
 
     <label for="month">Kuukausi:</label>
-    <input type="text" name="month" id="month">
+    <input type="text" name="month" id="month" value="{{ book.month if book else '' }}">
 
     <label for="note">Lisätiedot:</label>
-    <textarea name="note" id="note" rows="6" maxlength="1000"></textarea>
+    <textarea name="note" id="note" value="{{ book.note if book else '' }}" rows="6" maxlength="1000"></textarea>
 
     <label for="doi">DOI:</label>
-    <input type="text" name="doi" id="doi" maxlength="100">
+    <input type="text" name="doi" id="doi" value="{{ book.doi if book else '' }}" maxlength="100">
 
     <label for="issn">ISSN:</label>
-    <input type="text" name="issn" id="issn">
+    <input type="text" name="issn" id="issn" value="{{ book.issn if book else '' }}">
 
     <label for="isbn">ISBN:</label>
-    <input type="text" name="isbn" id="isbn">
+    <input type="text" name="isbn" id="isbn" value="{{ book.isbn if book else '' }}">
 
     <div></div>
     <button type="submit">

@@ -94,6 +94,28 @@ def references():
     references = cites.get_references()
     return render_template("references.html", references=references, title="references")
 
+@app.route("/remove_references", methods=["POST"])
+def remove_references():
+    all_references = cites.get_references()
+    selected_references = request.form.getlist("remove")
+
+    chosen_references = []
+
+    for reference in all_references:
+        reference_id = f"{reference['type']}:{reference['data'][0]}"
+
+        if reference_id in selected_references:
+            chosen_references.append(reference)
+
+    if chosen_references and request.form.get("confirm") != "1":
+        return render_template("confirm_delete.html", references=chosen_references)
+
+    if chosen_references and request.form.get("confirm") == "1":
+        cites.remove_references(chosen_references)
+        return redirect("/references")
+
+    return redirect("/references")
+
 #tämä reitti on testausta varten :)
 if test_env:
     @app.route("/reset_db")

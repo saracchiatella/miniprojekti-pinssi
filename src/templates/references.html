@@ -8,7 +8,7 @@
 
 {% if references %}
     <div class=reference_box>
-    <form action="remove" method="post">
+    <form action="{{ url_for('remove_references') }}" method="post">
     {% for reference in references %}
             <table>
                 <tr>
@@ -165,7 +165,7 @@
                             <td type="name">Konferenssijulkaisu:</td>
                             <td type="value">{{ reference.data.booktitle }}</td>
                         </tr>
-                    {% if reference.data.editort %}
+                    {% if reference.data.editor %}
                         <tr>
                             <td type="name">Toimittaja:</td>
                             <td type="value">{{ reference.data.editor }}</td>

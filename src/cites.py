@@ -152,6 +152,37 @@ def get_references():
 
     return references
 
+
+def get_reference(reference_type, reference_id):
+    sql = text(f"SELECT * FROM {reference_type} WHERE id = :id")
+    result = db.session.execute(sql, {"id": reference_id}).mappings().first()
+    return result
+
+
+def update_reference(reference_type, reference_id, form_data):
+    fields_by_type = {
+        "book": (
+            "author", "editor", "title", "publisher", "year", "edition",
+            "volume", "number", "pages", "month", "note", "doi", "issn", "isbn",
+        ),
+        "article": (
+            "author", "title", "journal", "year", "volume", "number", "pages",
+            "month", "note", "doi", "issn", "zblnumber", "eprint",
+        ),
+        "inproceedings": (
+            "author", "title", "booktitle", "year", "editor", "volume", "number",
+            "series", "pages", "month", "address", "organization", "publisher",
+            "note", "annote",
+        ),
+    }
+    fields = fields_by_type[reference_type]
+    values = {field: form_data.get(field) for field in fields}
+    assignments = ", ".join(f"{field} = :{field}" for field in fields)
+    sql = text(f"UPDATE {reference_type} SET {assignments} WHERE id = :id")
+    values["id"] = reference_id
+    result = db.session.execute(sql, values)
+    db.session.commit()
+
 def remove_references(chosen_references):
     for reference in chosen_references:
         table = reference["type"]

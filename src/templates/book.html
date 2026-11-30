@@ -2,11 +2,11 @@
 
 {% block content %}
 
-<h2>Lisää uusi kirjaviite</h2>
+<h2>{{ "Muokkaa kirjaviitettä" if book else "Lisää uusi kirjaviite" }}</h2>
 
 <p>Tähdellä * merkityt kohdat ovat pakollisia.</p>
 
-<form action="{{ url_for('book') }}" method="post" class="reference-form">
+<form action="{{ url_for('edit_reference', reference_type='book', id=book.id) if book else url_for('book') }}" method="post" class="reference-form">
     {% if book %}
         <input type="hidden" name="id" value="{{ book.id }}">
     {% endif %}
@@ -42,7 +42,7 @@
     <input type="text" name="month" id="month" value="{{ book.month if book else '' }}">
 
     <label for="note">Lisätiedot:</label>
-    <textarea name="note" id="note" value="{{ book.note if book else '' }}" rows="6" maxlength="1000"></textarea>
+    <textarea name="note" id="note" rows="6" maxlength="1000">{{ book.note if book else '' }}</textarea>
 
     <label for="doi">DOI:</label>
     <input type="text" name="doi" id="doi" value="{{ book.doi if book else '' }}" maxlength="100">
@@ -55,7 +55,7 @@
 
     <div></div>
     <button type="submit">
-        Lisää viite
+        {{ "Tallenna muutokset" if book else "Lisää viite" }}
     </button>
 
 </form>

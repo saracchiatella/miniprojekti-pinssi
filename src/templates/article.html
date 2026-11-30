@@ -2,11 +2,11 @@
 
 {% block content %}
 
-<h2>Lisää uusi artikkeliviite</h2>
+<h2>{{ "Muokkaa artikkeliviitettä" if article else "Lisää uusi artikkeliviite" }}</h2>
 
 <p>Tähdellä * merkityt kohdat ovat pakollisia.</p>
 
-<form action="{{ url_for('article') }}" method="post" class="reference-form">
+<form action="{{ url_for('edit_reference', reference_type='article', id=article.id) if article else url_for('article') }}" method="post" class="reference-form">
     {% if article %}
         <input type="hidden" name="id" value="{{ article.id }}">
     {% endif %}
@@ -36,7 +36,7 @@
     <input type="text" name="month" id="month" value="{{ article.month if article else '' }}">
 
     <label for="note">Lisätiedot:</label>
-    <textarea name="note" id="note" value="{{ article.note if article else '' }}" rows="6" maxlength="1000"></textarea>
+    <textarea name="note" id="note" rows="6" maxlength="1000">{{ article.note if article else '' }}</textarea>
 
     <label for="doi">DOI:</label>
     <input type="text" name="doi" id="doi" value="{{ article.doi if article else '' }}" maxlength="100">
@@ -52,7 +52,7 @@
 
     <div></div>
     <button type="submit">
-        Lisää viite
+        {{ "Tallenna muutokset" if article else "Lisää viite" }}
     </button>
 
 </form>

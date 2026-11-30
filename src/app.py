@@ -1,4 +1,4 @@
-from flask import redirect, render_template, request, jsonify, flash
+from flask import abort, redirect, render_template, request, jsonify, flash
 from db_helper import reset_db
 from config import app, test_env
 import cites
@@ -115,6 +115,25 @@ def remove_references():
         return redirect("/references")
 
     return redirect("/references")
+
+@app.route("/<reference_type>/edit_reference/<int:id>", methods=["GET", "POST"])
+def edit_reference(reference_type, id):
+    template_names = {
+        "book": "book",
+        "article": "article",
+        "inproceedings": "inproceedings",
+    }
+
+    if request.method == "POST":
+        return redirect("/references")
+
+    reference = cites.get_reference(reference_type, id)
+
+    return render_template(
+        f"{template_names[reference_type]}.html",
+        title=f"edit_{reference_type}",
+        **{reference_type: reference},
+    )
 
 #tämä reitti on testausta varten :)
 if test_env:

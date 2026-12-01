@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Generoidut BibTeX-viitteet</h2>
+
+{% if references %}
+
+    {% for reference in references %}
+        <pre>{{ generate_bibtex(reference) }}</pre>
+    {% endfor %}
+
+{% else %}
+
+    <p>Viitteitä ei ole tallennettu.</p>
+
+{% endif %}
+
+<a href="{{ url_for('references') }}">Takaisin viitteisiin</a>
+
+{% endblock %}

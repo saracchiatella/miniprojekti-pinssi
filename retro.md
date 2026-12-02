@@ -18,6 +18,9 @@ Seuraavan sprintin parannuskohteet:
 
 ## 2. retrospektiivi 
 
+Ensimmäisen sprintin kaikki parannuskohteet toteutuivat toisen sprintin aikana. Jokainen on merkinnyt itse omat taskinsa backlogiin sekä merkinnyt itsensä tekijäksi. Olemme aktiivisesti ja ilman pelkoa kysyneet apua ryhmächatissa Telegramissa. Olemme kirjoittaneet jokaiseen user storyyn hyväksymiskriteerit.
+
+
 Käytimme Glad, Sad, Mad -mallia. 
 
 Glad - mikä ilahdutti?

@@ -10,7 +10,7 @@ Suite Teardown    Close Browser
 # 2. Kaikki tallennetut viitteet näytetään BibTeX-muodossa.
 # 3. BibTeX-tuloste sisältää viitteiden tiedot.
 
-Can see bibtex 
+Can generate BibTeX for saved references
     Go To    ${HOME_URL}/reset_db
     Go To    ${ADDREFERENCE_URL}
     Click    text=Artikkeli

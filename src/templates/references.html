@@ -6,6 +6,10 @@
 
 <p>Täällä voit tarkastella tallennettuja viitteitä.</p>
 
+<a href="{{ url_for('bibtex') }}">
+    <button>Generoi BibTeX</button>
+</a>
+
 {% if references %}
     <div class=reference_box>
     <form action="{{ url_for('remove_references') }}" method="post">

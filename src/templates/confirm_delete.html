@@ -18,9 +18,15 @@
     <input type="hidden" name="remove" value="{{ reference.type }}:{{ reference.data[0] }}">
     {% endfor %}
     <input type="hidden" name="confirm" value="1">
-    <p class="right">
-        <button type="submit">Poista</button>
-    </p>
+<div class="right">
+    <br><br>
+    <button type="submit">Poista</button>
 </form>
-<a href="{{ url_for('references') }}">Peruuta</a>
+<br><br>
+<form action="{{ url_for('references') }}">
+    <button type="submit">
+        Peruuta
+    </button>
+</form>
+</div>
 {% endblock %}

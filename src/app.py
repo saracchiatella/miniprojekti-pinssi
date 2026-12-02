@@ -1,6 +1,7 @@
 from flask import abort, redirect, render_template, request, jsonify, flash
 from db_helper import reset_db
 from config import app, test_env
+from bibtex import generate_bibtex
 import cites
 
 @app.route("/")
@@ -93,6 +94,16 @@ def inproceedings():
 def references():
     references = cites.get_references()
     return render_template("references.html", references=references, title="references")
+
+@app.route("/bibtex")
+def bibtex():
+    references = cites.get_references()
+    return render_template(
+        "bibtex.html",
+        references=references,
+        generate_bibtex=generate_bibtex
+    )
+
 
 @app.route("/remove_references", methods=["POST"])
 def remove_references():

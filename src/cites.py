@@ -158,7 +158,6 @@ def get_reference(reference_type, reference_id):
     result = db.session.execute(sql, {"id": reference_id}).mappings().first()
     return result
 
-
 def update_reference(reference_type, reference_id, form_data):
     fields_by_type = {
         "book": (

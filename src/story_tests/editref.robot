@@ -6,6 +6,13 @@ Suite Teardown    Close Browser
 
 *** Test Cases ***
 
+# Hyväksymisehdot:
+# 1. Käyttäjä voi avata artikkeliviitteen muokattavaksi.
+# 2. Käyttäjä voi muuttaa artikkeliviitteen otsikkoa.
+# 3. Käyttäjä voi tallentaa muutokset.
+# 4. Tallennetut muutokset näkyvät viitelistauksessa.
+
+
 Can Edit Article Reference
     Go To    ${HOME_URL}/reset_db
     Go To    ${ADDREFERENCE_URL}
@@ -26,6 +33,14 @@ Can Edit Article Reference
     Click    button >> text=Tallenna muutokset
     Get Title    ==    references
     Get Text    body    *=    Syksy
+
+
+# Hyväksymisehdot:
+# 1. Käyttäjä voi avata artikkeliviitteen muokkausnäkymän.
+# 2. Käyttäjä voi peruuttaa muokkauksen.
+# 3. Käyttäjä palaa takaisin viitelistaukseen.
+# 4. Alkuperäiset tiedot säilyvät, eikä peruutettuja muutoksia tallenneta.
+
 
 Can Cancel Editing Article Reference
     Go To    ${HOME_URL}/reset_db

@@ -5,6 +5,13 @@ Suite Teardown    Close Browser
 
 *** Test Cases ***
 
+# Hyväksymisehdot:
+# 1. Käyttäjä voi valita viitteen poistettavaksi.
+# 2. Käyttäjälle näytetään vahvistus ennen viitteen poistamista.
+# 3. Vahvistusikkunassa näytetään poistettavan viitteen tiedot.
+# 4. Kun käyttäjä vahvistaa poistamisen, viite poistetaan.
+# 5. Poistettu viite ei enää näy viitelistauksessa.
+
 Can Edit Article Reference
     Go To    ${HOME_URL}/reset_db
     Go To    ${ADDREFERENCE_URL}
@@ -27,7 +34,11 @@ Can Edit Article Reference
     Click    button >> text=Poista
     Get Title    ==    references
     Get Text    body    *=    Viitteitä ei ole vielä lisätty.
-    
+
+# Hyväksymisehdot:
+# 1. Käyttäjä voi valita viitteen poistettavaksi.
+# 2. Käyttäjä voi peruuttaa poistamisen vahvistusikkunassa.
+# 3. Kun käyttäjä peruuttaa poistamisen, viite säilyy viitelistauksessa.
 
 Can Cancel Editing Article Reference
     Go To    ${HOME_URL}/reset_db

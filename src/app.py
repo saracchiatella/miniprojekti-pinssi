@@ -125,6 +125,7 @@ def edit_reference(reference_type, id):
     }
 
     if request.method == "POST":
+        cites.update_reference(reference_type, id, request.form)
         return redirect("/references")
 
     reference = cites.get_reference(reference_type, id)

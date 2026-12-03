@@ -30,3 +30,5 @@ Käynnistä sovellus:
 [Linkki backlogeihin](https://github.com/users/saracchiatella/projects/1)
 
 [Linkki sovellukseen](https://route-ohjelmistotuotanto-lahiopetus-2026-20.ext.okd-cs-test-0.k8s.cs.helsinki.fi/)
+
+[Linkki kattavuusreporttiin](https://github.com/saracchiatella/miniprojekti-pinssi/blob/main/class_index.html)

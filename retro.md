@@ -14,3 +14,31 @@ Seuraavan sprintin parannuskohteet:
 1. Hyväskymiskriteerit  
 2. Merkitään taskeihin tekijät  
 3. Kysymme ryhmässä apua aktiivisemmin ja kerromme ongelmistamme
+
+
+## 2. retrospektiivi 
+
+Ensimmäisen sprintin kaikki parannuskohteet toteutuivat toisen sprintin aikana. Jokainen on merkinnyt itse omat taskinsa backlogiin sekä merkinnyt itsensä tekijäksi. Olemme aktiivisesti ja ilman pelkoa kysyneet apua ryhmächatissa Telegramissa. Olemme kirjoittaneet jokaiseen user storyyn hyväksymiskriteerit.
+
+
+Käytimme Glad, Sad, Mad -mallia. 
+
+Glad - mikä ilahdutti?
+- Tiimityöskentely on alkanut sujua entistä paremmin ja ongelmia ratkaistaan yhdessä.
+- Työnkierto on osoittautunut hyväksi toimintatavaksi. Sen ansiosta kaikki pääsevät tutustumaan projektin eri osa-alueisiin ja tietävät paremmin, mitä muut tekevät.
+- Oli iloinen yllätys, että saimme täydet pisteet sprintistä.
+- Tiimissä apua voi pyytää matalalla kynnyksellä ilman pelkoa tai epäröintiä.
+
+Sad - mikä harmitti?
+- Periodi on kokonaisuudessaan raskas, sillä tämän kurssin lisäksi on tosi paljon muitakin koulutehtäviä. Tämä on vaikuttanut motivaatioon ja jaksamiseen.
+- Sprintin aikana on ollut paljon kiirettä ja tehtävät jäivät viime tinkaan. Tuntui, ettei tunteja päivässä riitä kaikkiin asioihin.
+- Sairastelu, henkilökohtaiset haasteet ja muut elämäntilanteet ovat vaikuttaneet projektin tekemiseen ja ajankäyttöön.
+- Bugit, joiden syitä oli vaikea ymmärtää.
+  
+Mad - mikä suututti?
+- Mikään ei varsinaisesti suututtanut, mutta voimakkaasti ärsytti, että bugeja havaittiin todella myöhäisessä vaiheessa.
+ 
+Seuraavan sprintin parannuskohteet:  
+1. Järjestetään ainakin yksi yhteinen tapaaminen, joka voi olla myös etänä.
+2. Kaikki perehtyvät siihen, miten OKD-klusteri toimii.
+3. Robot-testien ja yksikkötestien lisäksi tehdään enemmän tutkivaa testausta.

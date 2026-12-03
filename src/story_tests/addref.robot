@@ -5,6 +5,13 @@ Suite Teardown  Close Browser
 
 *** Test Cases ***
 
+# Hyväksymisehdot:
+# 1. Käyttäjä voi lisätä kirjaviitteen onnistuneesti.
+# 2. Käyttäjä voi lisätä artikkeliviitteen onnistuneesti.
+# 3. Käyttäjä voi lisätä konferenssijulkaisun onnistuneesti.
+# 4. Lisätty lähdeviite näkyy kaikkien lähdeviitteiden sivulla.
+# 5. Lisätyn lähdeviitteen tiedot näkyvät oikein ja vastaavat käyttäjän syöttämiä tietoja.
+
 Can add a book reference
 	Go To  ${ADDREFERENCE_URL}
 	Click  text=Kirjaviite

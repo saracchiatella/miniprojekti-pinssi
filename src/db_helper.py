@@ -2,11 +2,21 @@ from config import db, app
 from sqlalchemy import text
 import os
 
+
 def reset_db():
-  print(f"Clearing contents from table book")
-  sql = text(f"DELETE FROM book")
-  db.session.execute(sql)
-  db.session.commit()
+    for table in ["book", "article", "inproceedings"]:
+        print(f"Clearing contents from table {table}")
+        sql = text(f"DELETE FROM {table}")
+        db.session.execute(sql)
+
+    # Nollataan automaattiset ID-laskurit
+    db.session.execute(text("""
+        DELETE FROM sqlite_sequence
+        WHERE name IN ('book', 'article', 'inproceedings')
+    """))
+
+    db.session.commit()
+
 
 def tables():
   """Returns all table names from the database"""

@@ -42,3 +42,28 @@ Seuraavan sprintin parannuskohteet:
 1. Järjestetään ainakin yksi yhteinen tapaaminen, joka voi olla myös etänä.
 2. Kaikki perehtyvät siihen, miten OKD-klusteri toimii.
 3. Robot-testien ja yksikkötestien lisäksi tehdään enemmän tutkivaa testausta.
+
+## 3. retrospektiivi
+
+Glad - mikä ilahdutti?
+- Tiimityö, ei ole tarvinnut yksin miettiä ja ryhmältä voi kysyä.
+- Palaveri oli hyvä juttu.
+- Vertaistukea on ollut saatavilla.
+- Ryhmähenki on hyvä.
+
+Sad - mikä harmitti?
+- Jatkuva kiire ja väsymys. Tunne, että asiat olisi pitänyt olla jo tehtynä.
+- Univelka, lepoa pitäisi saada enemmän.
+- Impostor-syndrooma. Tunne, ettei osaa ja tahti on kova.
+- Ennen asiakastapaamista olisi hyvä olla enemmän aikaa kriteerien tarkistamiseen.
+
+Mad - mikä suututti?
+- CI-ongelmat vähän ärsyttivät
+- Huonosti kirjoitetut ohjeet (testikattavuus, hyväksymiskriteerit hähmäisiä)
+- Kurssisivu on erittäin epäselkeä ja laaja
+
+Seuraavan sprintin parannuskohteet:
+1. Valmistaudutaan demoon jo edellisenä päivänä
+2. Tullaan loppudemopäivänä aiemmin ja testataan tekniikka
+3. Codecov toimimaan ja turhat tiedostot pois, saadaan testikattavuus yli 70%
+

@@ -96,14 +96,12 @@ def references():
     return render_template("references.html", references=references, title="references")
 
 @app.route("/bibtex")
-def bibtex():
-    references = cites.get_references()
-    return render_template(
-        "bibtex.html",
-        references=references,
-        generate_bibtex=generate_bibtex
-    )
+def bibtex(reference_type, reference_id):
+    reference = cites.get_reference(reference_type, reference_id)
+    bibtex = generate_bibtex(reference)
 
+    with open(f"{reference_type}{reference_id}.bib", "w") as file:
+        file.write(bibtex)
 
 @app.route("/remove_references", methods=["POST"])
 def remove_references():

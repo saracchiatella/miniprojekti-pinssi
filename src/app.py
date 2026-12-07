@@ -1,4 +1,4 @@
-from flask import abort, redirect, render_template, request, jsonify, flash
+from flask import abort, redirect, render_template, request, jsonify, flash, Response
 from db_helper import reset_db
 from config import app, test_env
 from bibtex import generate_bibtex
@@ -103,6 +103,23 @@ def bibtex():
         references=references,
         generate_bibtex=generate_bibtex
     )
+
+@app.route("/export_bib", methods=["POST"])
+def export_bib():
+    all_references = cites.get_references()
+    selected_references = request.form.getlist("bibtex")
+
+    chosen_references = []
+
+    for reference in all_references:
+        reference_id = f"{reference['type']}:{reference['data']['id']}"
+
+        if reference_id in selected_references:
+            chosen_references.append(reference)
+
+    bib_content = "\n\n".join(generate_bibtex(reference) for reference in chosen_references)
+
+    return Response(bib_content, mimetype="application/x-bibtex", headers={"Content-Disposition": "attachment; filename=references.bib"})
 
 
 @app.route("/remove_references", methods=["POST"])

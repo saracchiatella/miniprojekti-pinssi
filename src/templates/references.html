@@ -22,7 +22,13 @@
             <table>
                 <tr>
                     <td type="name">Otsikko:</td>
-                    <td type="value"><p class="topic">{{ reference.data.title }}</p></td>
+                    <td type="value">
+                        <p class="topic">
+                            <a href="{{ url_for('reference', id=reference.data.id, reference_type=reference.type) }}">
+                                {{ reference.data.title }}
+                            </a>
+                        </p>
+
                 </tr>
                 <tr>
                     <td type="name">Tekijä:</td>

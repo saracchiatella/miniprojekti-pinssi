@@ -100,7 +100,7 @@ def reference(reference_type, id):
 
     reference = cites.get_reference(reference_type, id)
 
-    return render_template("reference_details.html", reference=reference, reference_type=reference_type)
+    return render_template("reference.html", reference=reference, reference_type=reference_type)
 
 @app.route("/bibtex")
 def bibtex():

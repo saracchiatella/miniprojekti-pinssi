@@ -44,6 +44,14 @@ nav a.active {
     font-weight: bolder;
 }
 
+.topic a:visited {
+    color: black;
+}
+
+.topic a:hover {
+    text-decoration: underline;
+}
+
 .right {
     text-align: right;
     width: 400px;

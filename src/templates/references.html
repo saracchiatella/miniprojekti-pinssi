@@ -13,6 +13,11 @@
 {% if references %}
     <div class=reference_box>
     <form action="{{ url_for('remove_references') }}" method="post">
+
+        <p class="right">
+            <input type="submit" value="Poista valitut">
+        </p>
+
     {% for reference in references %}
             <table>
                 <tr>
@@ -29,204 +34,28 @@
                 </tr>
 
                 {% if reference.type == "book" %}
-                    {% if reference.data.month %}
-                    <tr>
-                        <td type="name">Kuukausi:</td>
-                        <td type="value">{{ reference.data.month }}</td>
-                    </tr>
-                    {% endif %}
-                    {% if reference.data.volume %}
-                        <tr>
-                            <td type="name">Volume:</td>
-                            <td type="value">{{ reference.data.volume }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.edition %}
-                        <tr>
-                            <td type="name">Painos:</td>
-                            <td type="value">{{ reference.data.edition }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.editor %}
-                        <tr>
-                            <td type="name">Toimittaja:</td>
-                            <td type="value">{{ reference.data.editor }}</td>
-                        </tr>
-                    {% endif %}
                     {% if reference.data.publisher %}
                         <tr>
                             <td type="name">Julkaisija:</td>
                             <td type="value">{{ reference.data.publisher }}</td>
                         </tr>
                     {% endif %}
-                    {% if reference.data.pages %}
-                        <tr>
-                            <td type="name">Sivut:</td>
-                            <td type="value">{{  reference.data.pages }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.number %}
-                        <tr>
-                            <td type="name">Numero:</td>
-                            <td type="value">{{ reference.data.number  }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.note %}
-                        <tr>
-                            <td type="name">Lisätiedot:</td>
-                            <td type="value">{{ reference.data.note }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.isbn %}
-                        <tr>
-                            <td type="name">ISBN:</td>
-                            <td type="value">{{ reference.data.isbn }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.issn %}
-                        <tr>
-                            <td type="name">ISSN:</td>
-                            <td type="value">{{ reference.data.issn }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.doi %}
-                        <tr>
-                            <td type="name">doi: </td>
-                            <td type="value">{{ reference.data.doi }}</td>
-                        </tr>
-                    {% endif %}
+                    
                 {% elif reference.type == "article" %}
-                    {% if reference.data.month %}
-                        <tr>
-                            <td type="name">Kuukausi:</td>
-                            <td type="value">{{ reference.data.month  }}</td>
-                        </tr>
-                    {% endif %}
+                    
                     {% if reference.data.journal %}
                         <tr>
                             <td type="name">Lehti:</td>
                             <td type="value">{{ reference.data.journal }}</td>
                         </tr>
                     {% endif %}
-                    {% if reference.data.volume %}
-                        <tr>
-                            <td type="name">Volume:</td>
-                            <td type="value">{{ reference.data.volume }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.number %}
-                    <tr>
-                        <td type="name">Numero:</td>
-                        <td type="value">{{ reference.data.number }}</td>
-                    </tr>
-                    {% endif %}
-                    {% if reference.data.pages %}
-                        <tr>
-                            <td type="name">Sivut:</td>
-                            <td type="value">{{ reference.data.pages }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.note %}
-                        <tr>
-                            <td type="name">Lisätiedot:</td>
-                            <td type="value">{{ reference.data.note }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.doi %}
-                        <tr>
-                            <td type="name">doi:</td>
-                            <td type="value">{{ reference.data.doi }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.issn %}
-                        <tr>
-                            <td type="name">issn:</td>
-                            <td type="value">{{ reference.data.issn }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.zblnumber %}
-                        <tr>
-                            <td type="name">ZBL-tunniste:</td>
-                            <td type="value">{{ reference.data.zblnumber }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.eprint %}
-                        <tr>
-                            <td type="name">E-julkaisu:</td>
-                            <td type="value">{{ reference.data.eprint }}</td>
-                        </tr>
-                    {% endif %}
 
                 {% elif reference.type == "inproceedings" %}
 
-                    {% if reference.data.month %}
-                        <tr>
-                            <td type="name">Kuukausi:</td>
-                            <td type="value">{{ reference.data.month }}</td>
-                        </tr>
-                    {% endif %}
+                    {% if reference.data.booktitle %}
                         <tr>
                             <td type="name">Konferenssijulkaisu:</td>
                             <td type="value">{{ reference.data.booktitle }}</td>
-                        </tr>
-                    {% if reference.data.editor %}
-                        <tr>
-                            <td type="name">Toimittaja:</td>
-                            <td type="value">{{ reference.data.editor }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.volume %}
-                        <tr>
-                            <td type="name">Volume:</td>
-                            <td type="value">{{ reference.data.volume }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.number %}
-                        <tr>
-                            <td type="name">Numero:</td>
-                            <td type="value">{{ reference.data.number }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.series %}
-                        <tr>
-                            <td type="name">Sarja:</td>
-                            <td type="value">{{ reference.data.series }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.pages %}
-                        <tr>
-                            <td type="name">>Sivut:</td>
-                            <td type="value">{{ reference.data.pages }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.address %}
-                        <tr>
-                            <td type="name">Osoite:</td>
-                            <td type="value">{{ reference.data.address }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.organization %}
-                        <tr>
-                            <td type="name">Organisaatio:</td>
-                            <td type="value">{{ reference.data.organization }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.publisher %}
-                        <tr>
-                            <td type="name">Julkaisija:</td>
-                            <td type="value">{{ reference.data.publisher }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.note %}
-                        <tr>
-                            <td type="name">Lisätiedot:</td>
-                            <td type="value">{{ reference.data.note }}</td>
-                        </tr>
-                    {% endif %}
-                    {% if reference.data.annote %}
-                        <tr>
-                            <td type="name">Annotaatio:</td>
-                            <td type="value">{{ reference.data.annote }}</td>
                         </tr>
                     {% endif %}
 
@@ -244,9 +73,6 @@
             </table>
             <br>
     {% endfor %}
-        <p class="right">
-            <input type="submit" value="Poista valitut">
-        </p>
     </form>
     </div>
 {% else %}

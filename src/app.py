@@ -1,4 +1,4 @@
-from flask import abort, redirect, render_template, request, jsonify, flash, Response
+from flask import abort, redirect, render_template, request, jsonify, flash
 from db_helper import reset_db
 from config import app, test_env
 from bibtex import generate_bibtex
@@ -95,13 +95,26 @@ def references():
     references = cites.get_references()
     return render_template("references.html", references=references, title="references")
 
-@app.route("/bibtex")
-def bibtex(reference_type, reference_id):
-    reference = cites.get_reference(reference_type, reference_id)
-    bibtex = generate_bibtex(reference)
+@app.route("/bibtex", methods=["POST"])
+def bibtex():
+    all_references = cites.get_references()
+    selected_references = request.form.getlist("bibtex")
 
-    with open(f"{reference_type}{reference_id}.bib", "w") as file:
-        file.write(bibtex)
+    chosen_references = []
+
+    for reference in all_references:
+        reference_id = f"{reference['type']}:{reference['data']['id']}"
+
+    if reference_id in selected_references:
+            chosen_references.append(reference)
+
+    for reference in chosen_references:
+        #reference = cites.get_reference(reference_type, reference_id)
+        bibtex = generate_bibtex(reference)
+        with open(f"{reference_type}{reference_id}.bib", "w") as file:
+            file.write(bibtex)
+
+    return render_template("bibtex.html", references=chosen_references)
 
 @app.route("/remove_references", methods=["POST"])
 def remove_references():

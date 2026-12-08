@@ -190,3 +190,50 @@ def remove_references(chosen_references):
         db.session.execute(sql, {"id": reference["data"][0]})
 
     db.session.commit()
+
+def search(query):
+    search_term = f"%{query}%"
+
+    results = []
+
+    sql = text("""
+        SELECT * FROM book
+        WHERE author ILIKE :query
+           OR title ILIKE :query
+           OR publisher ILIKE :query
+    """)
+
+    for reference in db.session.execute(sql, {"query": search_term}):
+        results.append({
+            "type": "book",
+            "data": reference
+        })
+
+    sql = text("""
+        SELECT * FROM article
+        WHERE author ILIKE :query
+           OR title ILIKE :query
+           OR journal ILIKE :query
+    """)
+
+    for reference in db.session.execute(sql, {"query": search_term}):
+        results.append({
+            "type": "article",
+            "data": reference
+        })
+
+    sql = text("""
+        SELECT * FROM inproceedings
+        WHERE author ILIKE :query
+           OR title ILIKE :query
+           OR booktitle ILIKE :query
+    """)
+
+    for reference in db.session.execute(sql, {"query": search_term}):
+        results.append({
+            "type": "inproceedings",
+            "data": reference
+        })
+
+    return results
+

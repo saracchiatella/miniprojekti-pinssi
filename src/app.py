@@ -95,26 +95,12 @@ def references():
     references = cites.get_references()
     return render_template("references.html", references=references, title="references")
 
-@app.route("/bibtex", methods=["POST"])
-def bibtex():
-    all_references = cites.get_references()
-    selected_references = request.form.getlist("bibtex")
+@app.route("/reference/<reference_type>/<int:id>")
+def reference(reference_type, id):
 
-    chosen_references = []
+    reference = cites.get_reference(reference_type, id)
 
-    for reference in all_references:
-        reference_id = f"{reference['type']}:{reference['data']['id']}"
-
-    if reference_id in selected_references:
-            chosen_references.append(reference)
-
-    for reference in chosen_references:
-        #reference = cites.get_reference(reference_type, reference_id)
-        bibtex = generate_bibtex(reference)
-        with open(f"{reference_type}{reference_id}.bib", "w") as file:
-            file.write(bibtex)
-
-    return render_template("bibtex.html", references=chosen_references)
+    return render_template("reference_details.html", reference=reference, reference_type=reference_type)
 
 @app.route("/remove_references", methods=["POST"])
 def remove_references():
@@ -157,6 +143,12 @@ def edit_reference(reference_type, id):
         title=f"edit_{reference_type}",
         **{reference_type: reference},
     )
+
+@app.route("/search")
+def search():
+    query = request.args.get("query")
+    results = cites.search(query) if query else []
+    return render_template("search.html", query=query, results=results)
 
 #tämä reitti on testausta varten :)
 if test_env:

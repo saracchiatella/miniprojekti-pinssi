@@ -1,11 +1,13 @@
 import pytest
 import sys
 import os
+from types import SimpleNamespace
 
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 
 from app import app
 from unittest.mock import patch
+from bibtex import generate_bibtex
 
 @pytest.fixture
 def client():
@@ -168,3 +170,104 @@ class TestInproceedings:
             assert sent_data["title"] == "Tärkeä konferenssi"
             assert sent_data["booktitle"] == "Kaikkien asioiden konferenssi"
             assert sent_data["year"] == "2012"
+
+class TestBibtex:
+
+    def test_generate_bibtex_book(self):
+        data = SimpleNamespace(
+            id=1,
+            author="Test Author",
+            editor=None,
+            title="Test Book",
+            publisher="Test Publisher",
+            year=2024,
+            edition=None,
+            volume=None,
+            number=None,
+            pages=None,
+            month=None,
+            note=None,
+            doi=None,
+            issn=None,
+            isbn=None
+        )
+
+        reference = {
+            "type": "book",
+            "data": data
+        }
+
+        result = generate_bibtex(reference)
+
+        assert "@book{book1," in result
+        assert "author = {Test Author}" in result
+        assert "title = {Test Book}" in result
+        assert "publisher = {Test Publisher}" in result
+        assert "year = {2024}" in result
+
+    def test_generate_bibtex_article(self):
+        data = SimpleNamespace(
+            id=2,
+            author="Maija Meikäläinen",
+            title="Testiartikkeli",
+            journal="Testilehti",
+            year=2025,
+            volume="10",
+            number=None,
+            pages=None,
+            month=None,
+            note=None,
+            doi="10.1234/test",
+            issn=None,
+            zblnumber=None,
+            eprint=None
+        )
+
+        reference = {
+            "type": "article",
+            "data": data
+        }
+
+        result = generate_bibtex(reference)
+
+        assert "@article{article2," in result
+        assert "author = {Maija Meikäläinen}" in result
+        assert "title = {Testiartikkeli}" in result
+        assert "journal = {Testilehti}" in result
+        assert "doi = {10.1234/test}" in result
+
+    def test_generate_bibtex_inproceedings(self):
+        data = SimpleNamespace(
+            id=3,
+            author="Maija Meikäläinen",
+            title="Testijulkaisu",
+            booktitle=None,
+            year=2025,
+            editor=None,
+            volume=None,
+            number=None,
+            series=None,
+            pages=None,
+            month=None,
+            address=None,
+            organization=None,
+            publisher=None,
+            note=None,
+            annote=None
+        )
+
+        reference = {
+            "type": "inproceedings",
+            "data": data
+        }
+
+        result = generate_bibtex(reference)
+
+        assert "@inproceedings{inproceedings3," in result
+        assert "author = {Maija Meikäläinen}" in result
+        assert "title = {Testijulkaisu}" in result
+        assert "year = {2025}" in result
+        assert "booktitle=" not in result
+
+        
+

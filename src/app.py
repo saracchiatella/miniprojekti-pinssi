@@ -95,6 +95,13 @@ def references():
     references = cites.get_references()
     return render_template("references.html", references=references, title="references")
 
+@app.route("/reference/<reference_type>/<int:id>")
+def reference_details(reference_type, id):
+
+    reference = cites.get_reference(reference_type, id)
+
+    return render_template("reference_details.html", reference=reference, reference_type=reference_type)
+
 @app.route("/bibtex")
 def bibtex():
     references = cites.get_references()
@@ -146,6 +153,12 @@ def edit_reference(reference_type, id):
         title=f"edit_{reference_type}",
         **{reference_type: reference},
     )
+
+@app.route("/search")
+def search():
+    query = request.args.get("query")
+    results = cites.search(query) if query else []
+    return render_template("search.html", query=query, results=results)
 
 #tämä reitti on testausta varten :)
 if test_env:

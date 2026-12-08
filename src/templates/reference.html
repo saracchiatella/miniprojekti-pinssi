@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{ reference.data.title }}</h2>
+
+<p>Viitteen kaikki tiedot:</p>
+
+<div class="reference_box">
+
+    <table>
+        <tr>
+            <td type="name">Viitetyyppi:</td>
+            <td type="value">{{ reference.type }}</td>
+        </tr>
+
+        {% for key, value in reference.data.items() %}
+            {% if key != "id" and value %}
+                <tr>
+                    <td type="name">{{ key }}:</td>
+                    <td type="value">{{ value }}</td>
+                </tr>
+            {% endif %}
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<p>
+    <a href="{{ url_for('references') }}">Takaisin viitelistaukseen</a>
+</p>
+
+{% endblock %}

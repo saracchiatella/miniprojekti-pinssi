@@ -96,7 +96,7 @@ def references():
     return render_template("references.html", references=references, title="references")
 
 @app.route("/reference/<reference_type>/<int:id>")
-def reference_details(reference_type, id):
+def reference(reference_type, id):
 
     reference = cites.get_reference(reference_type, id)
 

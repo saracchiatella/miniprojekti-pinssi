@@ -1,8 +1,12 @@
+from pathlib import Path
+
 from flask import abort, redirect, render_template, request, jsonify, flash
 from db_helper import reset_db
 from config import app, test_env
 from bibtex import generate_bibtex
 import cites
+
+BIBTEX_OUTPUT_DIR = Path(__file__).resolve().parent.parent / "data" / "bibtex"
 
 @app.route("/")
 def index():
@@ -117,11 +121,14 @@ def bibtex():
         if reference_id in selected_references:
             chosen_references.append(reference)
 
+    if chosen_references:
+        BIBTEX_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
     for reference in chosen_references:
         ref_type = reference["type"]
         ref_id = reference["data"][0]
         bibtex = generate_bibtex(reference)
-        with open(f"{ref_type}{ref_id}.bib", "w") as file:
+        with (BIBTEX_OUTPUT_DIR / f"{ref_type}{ref_id}.bib").open("w") as file:
             file.write(bibtex)
 
     return render_template("bibtex.html", references=chosen_references)

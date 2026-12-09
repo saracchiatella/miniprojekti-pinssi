@@ -173,6 +173,18 @@ class TestInproceedings:
 
 class TestBibtex:
 
+    def test_selected_bibtex_is_written_to_output_directory(self, client, tmp_path, monkeypatch):
+        reference = {"type": "article", "data": (3,)}
+        output_dir = tmp_path / "bibtex"
+        monkeypatch.setattr("app.BIBTEX_OUTPUT_DIR", output_dir)
+
+        with patch("app.cites.get_references", return_value=[reference]), \
+                patch("app.generate_bibtex", return_value="@article{article3,\n}"):
+            response = client.post("/bibtex", data={"remove": "article:3"})
+
+        assert response.status_code == 200
+        assert (output_dir / "article3.bib").read_text() == "@article{article3,\n}"
+
     def test_generate_bibtex_book(self):
         data = SimpleNamespace(
             id=1,

@@ -6,15 +6,28 @@
 
 <p>Täällä voit tarkastella tallennettuja viitteitä.</p>
 
-<a href="{{ url_for('bibtex') }}">
-    <button>Generoi BibTeX</button>
-</a>
+<form action="{{ url_for('search') }}" method="get">
+    <input type="text" name="query" value="{{ query or '' }}" placeholder="Hae tekijällä, otsikolla, julkaisuvuodella">
+    <button type="submit">Hae</button>
+    {% if query %}
+        <a href="{{ url_for('references') }}">Tyhjennä haku</a>
+    {% endif %}
+</form>
+
+<br>
+
+{% if query %}
+    <p>Hakutulokset haulle "<strong>{{ query }}</strong>" ({{ references|length }}):</p>
+{% endif %}
 
 {% if references %}
-    <div class=reference_box>
+    <div class="reference_box">
     <form action="{{ url_for('remove_references') }}" method="post">
 
         <p class="right">
+            <button type="submit" formaction="{{ url_for('bibtex') }}">
+                Generoi BibTeX
+            </button>
             <input type="submit" value="Poista valitut">
         </p>
 
@@ -72,7 +85,7 @@
                     <td type="edit">
                         <p class="del">
                         <a href="/{{ reference.type }}/edit_reference/{{ reference.data.id }}">Muokkaa</a> |
-                            Poista <input type="checkbox" name="remove" value="{{ reference.type }}:{{ reference.data.id }}">
+                            Valitse <input type="checkbox" name="remove" value="{{ reference.type }}:{{ reference.data.id }}">
                         </p>
                     </td>
                 </tr>

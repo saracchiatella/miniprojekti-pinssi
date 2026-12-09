@@ -102,23 +102,26 @@ def reference(reference_type, id):
 
     return render_template("reference.html", reference=reference, reference_type=reference_type)
 
-@app.route("/bibtex")
+@app.route("/bibtex", methods=["GET", "POST"])
 def bibtex():
     all_references = cites.get_references()
-    selected_references = request.form.getlist("bibtex")
+    selected_references = request.form.getlist("remove")
 
     chosen_references = []
 
     for reference in all_references:
-        reference_id = f"{reference['type']}:{reference['data']['id']}"
+        ref_type = reference["type"]
+        ref_id = reference["data"][0]
+        reference_id = f"{ref_type}:{ref_id}"
 
-    if reference_id in selected_references:
+        if reference_id in selected_references:
             chosen_references.append(reference)
 
     for reference in chosen_references:
-        #reference = cites.get_reference(reference_type, reference_id)
+        ref_type = reference["type"]
+        ref_id = reference["data"][0]
         bibtex = generate_bibtex(reference)
-        with open(f"{reference_type}{reference_id}.bib", "w") as file:
+        with open(f"{ref_type}{ref_id}.bib", "w") as file:
             file.write(bibtex)
 
     return render_template("bibtex.html", references=chosen_references)
@@ -168,8 +171,12 @@ def edit_reference(reference_type, id):
 @app.route("/search")
 def search():
     query = request.args.get("query")
-    results = cites.search(query) if query else []
-    return render_template("search.html", query=query, results=results)
+    if query:
+        results = cites.search(query)
+    else:
+        results = cites.get_references()
+
+    return render_template("references.html", query=query, references=results)
 
 #tämä reitti on testausta varten :)
 if test_env:

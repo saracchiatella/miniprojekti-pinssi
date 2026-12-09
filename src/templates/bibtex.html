@@ -6,11 +6,20 @@
 
 {% if references %}
 
-    <p> Viitteet ovat tallennettu .bib-tiedostoiksi! </p>
+    <p>Valitut viitteet tallennettiin .bib-tiedostoiksi. Lataa tiedosto tästä:</p>
+    <ul>
+        {% for reference in references %}
+            <li>
+                <a href="{{ url_for('download_bibtex', reference_type=reference.type, reference_id=reference.data[0]) }}">
+                    {{ reference.type }}{{ reference.data[0] }}.bib
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
 
 {% else %}
 
-    <p>Viitteitä ei ole tallennettu.</p>
+    <p>Valitse ensin viitteet, jotka haluat tallentaa BibTeX-tiedostoiksi.</p>
 
 {% endif %}
 

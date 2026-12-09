@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from flask import abort, redirect, render_template, request, jsonify, flash
+from flask import abort, redirect, render_template, request, jsonify, flash, send_from_directory
 from db_helper import reset_db
 from config import app, test_env
 from bibtex import generate_bibtex
@@ -132,6 +132,14 @@ def bibtex():
             file.write(bibtex)
 
     return render_template("bibtex.html", references=chosen_references)
+
+@app.route("/bibtex/download/<reference_type>/<int:reference_id>")
+def download_bibtex(reference_type, reference_id):
+    if reference_type not in {"book", "article", "inproceedings"}:
+        abort(404)
+
+    filename = f"{reference_type}{reference_id}.bib"
+    return send_from_directory(BIBTEX_OUTPUT_DIR, filename, as_attachment=True)
 
 @app.route("/remove_references", methods=["POST"])
 def remove_references():

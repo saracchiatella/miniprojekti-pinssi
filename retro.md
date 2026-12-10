@@ -45,6 +45,8 @@ Seuraavan sprintin parannuskohteet:
 
 ## 3. retrospektiivi
 
+Toisen sprintin kaikki parannuskohteet toteutuivat kolmannen sprintin aikana. Tapasimme lauantaina 28.11. Discordissa ja keskustelimme projektin etenemisestä sekä siitä, miten kukin aikoo edistää projektia. Olemme kaikki tutustuneet OKD-klusterin toimintaan. Olemme myös testanneet sovelluksen toimivuutta paljon sekä paikallisessa ympäristössä ennen pushaamista että OKD-klusterin sovellusversiossa. 
+
 Glad - mikä ilahdutti?
 - Tiimityö, ei ole tarvinnut yksin miettiä ja ryhmältä voi kysyä.
 - Palaveri oli hyvä juttu.

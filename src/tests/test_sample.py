@@ -385,69 +385,69 @@ class TestCites:
             assert result == expected_reference
             mock_session.execute.assert_called_once()
 
-        def test_update_reference(self):
-            data = {
-                "author": "uusi kirjailija",
-                "title": "uusi kirja",
-                "publisher": "uusi julkaisija",
-                "year": 2025
+    def test_update_reference(self):
+        data = {
+            "author": "uusi kirjailija",
+            "title": "uusi kirja",
+            "publisher": "uusi julkaisija",
+            "year": 2025
             }
 
-            with patch("cites.db.session") as mock_session:
-                cites.update_reference("book", 1, data)
+        with patch("cites.db.session") as mock_session:
+            cites.update_reference("book", 1, data)
 
-                mock_session.execute.assert_called_once()
-                mock_session.commit.assert_called_once()
+            mock_session.execute.assert_called_once()
+            mock_session.commit.assert_called_once()
 
-                parameters = mock_session.execute.call_args[0][1]
+            parameters = mock_session.execute.call_args[0][1]
 
-                assert parameters["id"] == 1
-                assert parameters["title"] == "uusi kirja"
-                assert parameters["author"] == "uusi kirjailija"
+            assert parameters["id"] == 1
+            assert parameters["title"] == "uusi kirja"
+            assert parameters["author"] == "uusi kirjailija"
         
-        def test_remove_references(self):
-            chosen_references = [
-                {
-                    "type": "book",
-                    "data": (1, "Testikirjailija", "Testikirja")
-                },
-                {
-                    "type": "article",
-                    "data": (2, "Testikirjoittaja", "Testiartikkeli")
-                }
+    def test_remove_references(self):
+        chosen_references = [
+            {
+                "type": "book",
+                "data": (1, "Testikirjailija", "Testikirja")
+            },
+            {
+                "type": "article",
+                "data": (2, "Testikirjoittaja", "Testiartikkeli")
+            }
+        ]
+
+        with patch("cites.db.session") as mock_session:
+            cites.remove_references(chosen_references)
+
+            assert mock_session.execute.call_count == 2
+            mock_session.commit.assert_called_once()
+
+            first_call = mock_session.execute.call_args_list[0]
+            second_call = mock_session.execute.call_args_list[1]
+
+            assert first_call[0][1] == {"id": 1}
+            assert second_call[0][1] == {"id": 2}
+
+    def test_search(self):
+        book = (1, "Testikirjailija", "Pythonkirja")
+        article = (2, "Testikirjoittaja", "Pythonartikkeli")
+
+        with patch("cites.db.session") as mock_session:
+            mock_session.execute.side_effect = [
+                [book],
+                [article],
+                []
             ]
 
-            with patch("cites.db.session") as mock_session:
-                cites.remove_references(chosen_references)
+            result = cites.search("Python")
 
-                assert mock_session.execute.call_count == 2
-                mock_session.commit.assert_called_once()
+            assert len(result) == 2
 
-                first_call = mock_session.execute.call_args_list[0]
-                second_call = mock_session.execute.call_args_list[1]
+            assert result[0]["type"] == "book"
+            assert result[0]["data"] == book
 
-                assert first_call[0][1] == {"id": 1}
-                assert second_call[0][1] == {"id": 2}
+            assert result[1]["type"] == "article"
+            assert result[1]["data"] == article
 
-        def test_search(self):
-            book = (1, "Testikirjailija", "Pythonkirja")
-            article = (2, "Testikirjoittaja", "Pythonartikkeli")
-
-            with patch("cites.db.session") as mock_session:
-                mock_session.execute.side_effect = [
-                    [book],
-                    [article],
-                    []
-                ]
-
-                result = cites.search("Python")
-
-                assert len(result) == 2
-
-                assert result[0]["type"] == "book"
-                assert result[0]["data"] == book
-
-                assert result[1]["type"] == "article"
-                assert result[1]["data"] == article
-
-                assert mock_session.execute.call_count == 3
+            assert mock_session.execute.call_count == 3

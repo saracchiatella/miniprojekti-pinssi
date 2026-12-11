@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from flask import abort, redirect, render_template, request, jsonify, flash, send_from_directory
+from flask import abort, redirect, render_template, request, jsonify, send_from_directory
 from db_helper import reset_db
 from config import app, test_env
 from bibtex import generate_bibtex
@@ -96,15 +96,19 @@ def inproceedings():
 
 @app.route("/references")
 def references():
-    references = cites.get_references()
-    return render_template("references.html", references=references, title="references")
+    all_references = cites.get_references()
+    return render_template("references.html", references=all_references, title="references")
 
-@app.route("/reference/<reference_type>/<int:id>")
-def reference(reference_type, id):
+@app.route("/reference/<reference_type>/<int:reference_id>")
+def reference(reference_type, reference_id):
 
-    reference = cites.get_reference(reference_type, id)
+    reference_data = cites.get_reference(reference_type, reference_id)
 
-    return render_template("reference.html", reference=reference, reference_type=reference_type)
+    return render_template(
+        "reference.html",
+        reference=reference_data,
+        reference_type=reference_type,
+    )
 
 @app.route("/bibtex", methods=["GET", "POST"])
 def bibtex():
@@ -113,23 +117,23 @@ def bibtex():
 
     chosen_references = []
 
-    for reference in all_references:
-        ref_type = reference["type"]
-        ref_id = reference["data"][0]
+    for entry in all_references:
+        ref_type = entry["type"]
+        ref_id = entry["data"][0]
         reference_id = f"{ref_type}:{ref_id}"
 
         if reference_id in selected_references:
-            chosen_references.append(reference)
+            chosen_references.append(entry)
 
     if chosen_references:
         BIBTEX_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    for reference in chosen_references:
-        ref_type = reference["type"]
-        ref_id = reference["data"][0]
-        bibtex = generate_bibtex(reference)
+    for entry in chosen_references:
+        ref_type = entry["type"]
+        ref_id = entry["data"][0]
+        bibtex_text = generate_bibtex(entry)
         with (BIBTEX_OUTPUT_DIR / f"{ref_type}{ref_id}.bib").open("w") as file:
-            file.write(bibtex)
+            file.write(bibtex_text)
 
     return render_template("bibtex.html", references=chosen_references)
 
@@ -148,11 +152,11 @@ def remove_references():
 
     chosen_references = []
 
-    for reference in all_references:
-        reference_id = f"{reference['type']}:{reference['data'][0]}"
+    for entry in all_references:
+        reference_id = f"{entry['type']}:{entry['data'][0]}"
 
         if reference_id in selected_references:
-            chosen_references.append(reference)
+            chosen_references.append(entry)
 
     if chosen_references and request.form.get("confirm") != "1":
         return render_template("confirm_delete.html", references=chosen_references)
@@ -163,8 +167,8 @@ def remove_references():
 
     return redirect("/references")
 
-@app.route("/<reference_type>/edit_reference/<int:id>", methods=["GET", "POST"])
-def edit_reference(reference_type, id):
+@app.route("/<reference_type>/edit_reference/<int:reference_id>", methods=["GET", "POST"])
+def edit_reference(reference_type, reference_id):
     template_names = {
         "book": "book",
         "article": "article",
@@ -172,15 +176,15 @@ def edit_reference(reference_type, id):
     }
 
     if request.method == "POST":
-        cites.update_reference(reference_type, id, request.form)
+        cites.update_reference(reference_type, reference_id, request.form)
         return redirect("/references")
 
-    reference = cites.get_reference(reference_type, id)
+    reference_data = cites.get_reference(reference_type, reference_id)
 
     return render_template(
         f"{template_names[reference_type]}.html",
         title=f"edit_{reference_type}",
-        **{reference_type: reference},
+        **{reference_type: reference_data},
     )
 
 @app.route("/search")

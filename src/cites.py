@@ -1,6 +1,7 @@
 
-from config import db
 from sqlalchemy import text
+
+from config import db
 
 
 def add_book(book_data):
@@ -179,7 +180,7 @@ def update_reference(reference_type, reference_id, form_data):
     assignments = ", ".join(f"{field} = :{field}" for field in fields)
     sql = text(f"UPDATE {reference_type} SET {assignments} WHERE id = :id")
     values["id"] = reference_id
-    result = db.session.execute(sql, values)
+    db.session.execute(sql, values)
     db.session.commit()
 
 def remove_references(chosen_references):

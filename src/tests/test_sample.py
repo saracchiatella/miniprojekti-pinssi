@@ -451,3 +451,39 @@ class TestCites:
             assert result[1]["data"] == article
 
             assert mock_session.execute.call_count == 3
+
+
+class TestSearch:
+    def test_search_with_query(self, client):
+        with patch("app.cites.search") as mock_search:
+            mock_search.return_value = []
+
+            response = client.get("/search?query=Python")
+
+            mock_search.assert_called_once_with("Python")
+            assert response.status_code == 200
+
+    def test_search_without_query(self, client):
+        with patch("app.cites.get_references") as mock_get:
+            mock_get.return_value = []
+
+            response = client.get("/search")
+
+            mock_get.assert_called_once()
+            assert response.status_code == 200
+
+class TestEditReference:
+    def test_edit_reference_post(self, client):
+        with patch("app.cites.update_reference") as mock_update:
+            response = client.post(
+                "/book/edit_reference/1",
+                data={
+                    "author": "Uusi kirjailija",
+                    "title": "Uusi kirja",
+                    "year": "2026"
+                }
+            )
+
+            mock_update.assert_called_once()
+            assert response.status_code == 302
+            assert response.location.endswith("/references")

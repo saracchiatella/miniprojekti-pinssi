@@ -14,7 +14,7 @@ Suite Teardown  Close Browser
 
 Can add a book reference
 	Go To  ${ADDREFERENCE_URL}
-	Click  text=Kirjaviite
+	Click  text=Kirja
 	Get Title  ==  book
 	Fill Text  input[name="author"]  Maija Meikäläinen
 	Fill Text  input[name="editor"]  Matti Meikäläinen

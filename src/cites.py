@@ -198,9 +198,10 @@ def search(query):
 
     sql = text("""
         SELECT * FROM book
-        WHERE author ILIKE :query
-           OR title ILIKE :query
-           OR publisher ILIKE :query
+        WHERE LOWER(author) LIKE LOWER(:query)
+            OR LOWER(title) LIKE LOWER(:query)
+            OR LOWER(publisher) LIKE LOWER(:query)
+            OR CAST(year AS TEXT) LIKE LOWER(:query)
     """)
 
     for reference in db.session.execute(sql, {"query": search_term}):
@@ -211,9 +212,10 @@ def search(query):
 
     sql = text("""
         SELECT * FROM article
-        WHERE author ILIKE :query
-           OR title ILIKE :query
-           OR journal ILIKE :query
+        WHERE LOWER(author) LIKE LOWER(:query)
+            OR LOWER(title) LIKE LOWER(:query)
+            OR LOWER(journal) LIKE LOWER(:query)
+            OR CAST(year AS TEXT) LIKE LOWER(:query)
     """)
 
     for reference in db.session.execute(sql, {"query": search_term}):
@@ -224,9 +226,10 @@ def search(query):
 
     sql = text("""
         SELECT * FROM inproceedings
-        WHERE author ILIKE :query
-           OR title ILIKE :query
-           OR booktitle ILIKE :query
+        WHERE LOWER(author) LIKE LOWER(:query)
+            OR LOWER(title) LIKE LOWER(:query)
+            OR LOWER(booktitle) LIKE LOWER(:query)
+            OR CAST(year AS TEXT) LIKE LOWER(:query)
     """)
 
     for reference in db.session.execute(sql, {"query": search_term}):
@@ -236,4 +239,3 @@ def search(query):
         })
 
     return results
-

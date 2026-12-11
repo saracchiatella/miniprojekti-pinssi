@@ -1,8 +1,12 @@
-from flask import abort, redirect, render_template, request, jsonify, flash
+from pathlib import Path
+
+from flask import abort, redirect, render_template, request, jsonify, flash, send_from_directory
 from db_helper import reset_db
 from config import app, test_env
 from bibtex import generate_bibtex
 import cites
+
+BIBTEX_OUTPUT_DIR = Path(__file__).resolve().parent.parent / "data" / "bibtex"
 
 @app.route("/")
 def index():
@@ -100,28 +104,42 @@ def reference(reference_type, id):
 
     reference = cites.get_reference(reference_type, id)
 
-    return render_template("reference_details.html", reference=reference, reference_type=reference_type)
+    return render_template("reference.html", reference=reference, reference_type=reference_type)
 
-@app.route("/bibtex")
+@app.route("/bibtex", methods=["GET", "POST"])
 def bibtex():
     all_references = cites.get_references()
-    selected_references = request.form.getlist("bibtex")
+    selected_references = request.form.getlist("remove")
 
     chosen_references = []
 
     for reference in all_references:
-        reference_id = f"{reference['type']}:{reference['data']['id']}"
+        ref_type = reference["type"]
+        ref_id = reference["data"][0]
+        reference_id = f"{ref_type}:{ref_id}"
 
-    if reference_id in selected_references:
+        if reference_id in selected_references:
             chosen_references.append(reference)
 
+    if chosen_references:
+        BIBTEX_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
     for reference in chosen_references:
-        #reference = cites.get_reference(reference_type, reference_id)
+        ref_type = reference["type"]
+        ref_id = reference["data"][0]
         bibtex = generate_bibtex(reference)
-        with open(f"{reference_type}{reference_id}.bib", "w") as file:
+        with (BIBTEX_OUTPUT_DIR / f"{ref_type}{ref_id}.bib").open("w") as file:
             file.write(bibtex)
 
     return render_template("bibtex.html", references=chosen_references)
+
+@app.route("/bibtex/download/<reference_type>/<int:reference_id>")
+def download_bibtex(reference_type, reference_id):
+    if reference_type not in {"book", "article", "inproceedings"}:
+        abort(404)
+
+    filename = f"{reference_type}{reference_id}.bib"
+    return send_from_directory(BIBTEX_OUTPUT_DIR, filename, as_attachment=True)
 
 @app.route("/remove_references", methods=["POST"])
 def remove_references():
@@ -168,8 +186,12 @@ def edit_reference(reference_type, id):
 @app.route("/search")
 def search():
     query = request.args.get("query")
-    results = cites.search(query) if query else []
-    return render_template("search.html", query=query, results=results)
+    if query:
+        results = cites.search(query)
+    else:
+        results = cites.get_references()
+
+    return render_template("references.html", query=query, references=results)
 
 #tämä reitti on testausta varten :)
 if test_env:

@@ -5,6 +5,7 @@ coverage.xml
 __pycache__
 *.db
 instance/
+/data/bibtex/
 *.log
 log.html
 output.xml

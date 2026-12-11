@@ -54,18 +54,17 @@
     <input type="text" name="isbn" id="isbn" value="{{ book.isbn if book else '' }}">
 
     <div></div>
-    <button type="submit">
+    <button type="submit" class="submit-button">
         {{ "Tallenna muutokset" if book else "Lisää viite" }}
     </button>
 
 </form>
 
-<br><br>
-
 <form action="{{ url_for('add_reference') }}">
-    <button type="submit">
-        Takaisin
-    </button>
+    <p class="left">
+        <button type="submit">Takaisin</button>
+    </p>
+     
 </form>
 
 {% endblock %}

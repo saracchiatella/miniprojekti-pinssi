@@ -14,6 +14,7 @@ nav a {
     text-decoration: none;
     color: black;
     font-size: 1.2rem;
+    text-decoration: underline;
 }
 
 nav a.active {
@@ -41,6 +42,14 @@ nav a.active {
 .topic {
     font-size:1.1rem;
     font-weight: bolder;
+}
+
+.topic a:visited {
+    color: black;
+}
+
+.topic a:hover {
+    text-decoration: underline;
 }
 
 .right {
@@ -119,4 +128,14 @@ td[type="edit"] {
 
 .reference-form textarea {
     resize: vertical;
+}
+
+.submit-button {
+    margin-top: 30px;
+}
+
+.left {
+    text-align: left;
+    width: 280px;
+    margin-top: 10px;
 }

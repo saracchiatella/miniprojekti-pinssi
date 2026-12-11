@@ -2,7 +2,7 @@
 
 {% block content %}
 
-<h2>{{ reference.data.title }}</h2>
+<h2>{{ reference.title }}</h2>
 
 <p>Viitteen kaikki tiedot:</p>
 
@@ -11,10 +11,10 @@
     <table>
         <tr>
             <td type="name">Viitetyyppi:</td>
-            <td type="value">{{ reference.type }}</td>
+            <td type="value">{{ reference_type }}</td>
         </tr>
 
-        {% for key, value in reference.data.items() %}
+        {% for key, value in reference.items() %}
             {% if key != "id" and value %}
                 <tr>
                     <td type="name">{{ key }}:</td>
@@ -27,8 +27,13 @@
 
 </div>
 
-<p>
-    <a href="{{ url_for('references') }}">Takaisin viitelistaukseen</a>
-</p>
+<br>
+
+<form action="{{ url_for('references') }}">
+<button type="submit">
+    Takaisin viitelistaukseen
+</button>
+</form>
+
 
 {% endblock %}

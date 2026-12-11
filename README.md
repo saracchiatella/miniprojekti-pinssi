@@ -31,4 +31,4 @@ Käynnistä sovellus:
 
 [Linkki sovellukseen](https://route-ohjelmistotuotanto-lahiopetus-2026-20.ext.okd-cs-test-0.k8s.cs.helsinki.fi/)
 
-[Linkki kattavuusreporttiin](https://github.com/saracchiatella/miniprojekti-pinssi/blob/main/class_index.html)
+[Linkki kattavuusreporttiin](https://app.codecov.io/gh/saracchiatella/miniprojekti-pinssi/tree/main/src)

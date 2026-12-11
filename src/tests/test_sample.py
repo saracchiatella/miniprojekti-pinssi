@@ -3,11 +3,12 @@ import sys
 import os
 from types import SimpleNamespace
 
-sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app import app
 from unittest.mock import patch
 from bibtex import generate_bibtex
+import cites
 
 @pytest.fixture
 def client():
@@ -270,4 +271,68 @@ class TestBibtex:
         assert "booktitle=" not in result
 
         
+class TestCites:
 
+    def test_add_book(self):
+
+        data = {
+            "author": "Testi",
+            "title": "Testikirja",
+            "publisher": "Testijulkaisija",
+            "year": 2024
+        }
+
+        with patch("cites.db.session") as mock_session:
+
+            cites.add_book(data)
+
+            mock_session.execute.assert_called_once()
+            mock_session.commit.assert_called_once()
+
+    def test_add_article(self):
+        data = {
+            "author": "Testi",
+            "title": "Testi Artikkeli",
+            "journal": "Testilehti",
+            "year": 2024
+        }
+
+        with patch("cites.db.session") as mock_session:
+            cites.add_article(data)
+
+            mock_session.execute.assert_called_once()
+            mock_session.commit.assert_called_once()
+
+    def test_add_inproceedings(self):
+        data = {
+            "author": "Testi",
+            "title": "Testijulkaisu",
+            "booktitle": "Testikonferenssi",
+            "year": 2024
+        }
+
+        with patch("cites.db.session") as mock_session:
+            cites.add_inproceedings(data)
+
+            mock_session.execute.assert_called_once()
+            mock_session.commit.assert_called_once()
+
+    def test_get_references(self):
+        book = (1, "Author", "Book title")
+        article = (2, "Author", "Article title")
+        inproceedings = (3, "Author", "Paper title")
+
+        with patch("cites.db.session") as mock_session:
+            mock_session.execute.side_effect = [
+                [book],
+                [article],
+                [inproceedings]
+            ]
+
+            result = cites.get_references()
+
+            assert len(result) == 3
+            assert result[0]["type"] == "book"
+            assert result[1]["type"] == "article"
+            assert result[2]["type"] == "inproceedings"
+            mock_session.execute.assert_called()

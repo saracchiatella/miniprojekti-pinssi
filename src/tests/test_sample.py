@@ -75,6 +75,18 @@ class TestBook:
 
             assert response.status_code == 200
 
+    def test_references_builds_reference_detail_link(self, client):
+        reference = SimpleNamespace(id=1, title="Test Book", author="Test Author", year=2024)
+
+        with patch("app.cites.get_references", return_value=[
+            {"type": "book", "data": reference}
+        ]):
+            response = client.get("/references")
+
+        assert response.status_code == 200
+        assert b'href="/reference/book/1"' in response.data
+
+
 class TestArticle:
 
     def test_article_page_opens(self, client):

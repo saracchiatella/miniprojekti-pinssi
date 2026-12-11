@@ -6,7 +6,7 @@
 
 <p>Tähdellä * merkityt kohdat ovat pakollisia.</p>
 
-<form action="{{ url_for('edit_reference', reference_type='inproceedings', id=inproceedings.id) if inproceedings else url_for('inproceedings') }}" method="post" class="reference-form">
+<form action="{{ url_for('edit_reference', reference_type='inproceedings', reference_id=inproceedings.id) if inproceedings else url_for('inproceedings') }}" method="post" class="reference-form">
     {% if inproceedings %}
         <input type="hidden" name="id" value="{{ inproceedings.id }}">
     {% endif %}

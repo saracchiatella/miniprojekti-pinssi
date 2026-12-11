@@ -37,7 +37,7 @@
                     <td type="name">Otsikko:</td>
                     <td type="value">
                         <p class="topic">
-                            <a href="{{ url_for('reference', id=reference.data.id, reference_type=reference.type) }}">
+                            <a href="{{ url_for('reference', reference_id=reference.data.id, reference_type=reference.type) }}">
                                 {{ reference.data.title }}
                             </a>
                         </p>

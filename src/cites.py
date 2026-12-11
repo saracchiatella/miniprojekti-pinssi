@@ -4,6 +4,37 @@ from sqlalchemy import text
 from config import db
 
 
+REFERENCE_FIELDS = {
+    "book": (
+        "author", "editor", "title", "publisher", "year", "edition",
+        "volume", "number", "pages", "month", "note", "doi", "issn", "isbn",
+    ),
+    "article": (
+        "author", "title", "journal", "year", "volume", "number", "pages",
+        "month", "note", "doi", "issn", "zblnumber", "eprint",
+    ),
+    "inproceedings": (
+        "author", "title", "booktitle", "year", "editor", "volume", "number",
+        "series", "pages", "month", "address", "organization", "publisher",
+        "note", "annote",
+    ),
+}
+
+REFERENCE_SELECT_QUERIES = {
+    "book": text("SELECT * FROM book WHERE id = :id"),
+    "article": text("SELECT * FROM article WHERE id = :id"),
+    "inproceedings": text("SELECT * FROM inproceedings WHERE id = :id"),
+}
+
+REFERENCE_UPDATE_QUERIES = {
+    reference_type: text(
+        f"UPDATE {reference_type} SET "
+        f"{', '.join(f'{field} = :{field}' for field in fields)} WHERE id = :id"
+    )
+    for reference_type, fields in REFERENCE_FIELDS.items()
+}
+
+
 def add_book(book_data):
     sql = text("""
         INSERT INTO book (
@@ -155,30 +186,14 @@ def get_references():
 
 
 def get_reference(reference_type, reference_id):
-    sql = text(f"SELECT * FROM {reference_type} WHERE id = :id")
+    sql = REFERENCE_SELECT_QUERIES[reference_type]
     result = db.session.execute(sql, {"id": reference_id}).mappings().first()
     return result
 
 def update_reference(reference_type, reference_id, form_data):
-    fields_by_type = {
-        "book": (
-            "author", "editor", "title", "publisher", "year", "edition",
-            "volume", "number", "pages", "month", "note", "doi", "issn", "isbn",
-        ),
-        "article": (
-            "author", "title", "journal", "year", "volume", "number", "pages",
-            "month", "note", "doi", "issn", "zblnumber", "eprint",
-        ),
-        "inproceedings": (
-            "author", "title", "booktitle", "year", "editor", "volume", "number",
-            "series", "pages", "month", "address", "organization", "publisher",
-            "note", "annote",
-        ),
-    }
-    fields = fields_by_type[reference_type]
+    fields = REFERENCE_FIELDS[reference_type]
     values = {field: form_data.get(field) for field in fields}
-    assignments = ", ".join(f"{field} = :{field}" for field in fields)
-    sql = text(f"UPDATE {reference_type} SET {assignments} WHERE id = :id")
+    sql = REFERENCE_UPDATE_QUERIES[reference_type]
     values["id"] = reference_id
     db.session.execute(sql, values)
     db.session.commit()

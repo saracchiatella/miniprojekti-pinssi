@@ -26,7 +26,7 @@ Can Generate BibTeX for Selected Article Reference
     Get Title    ==    references
     Check Checkbox    input[name="remove"][value="article:1"]
     Click    button >> text=Generoi BibTeX
-    Get Title    ==    bibtex
+    Get Text    body    *=    Valitut viitteet tallennettiin .bib-tiedostoiksi. Lataa tiedosto tästä:
     Get Text    body    *=    Generoidut BibTeX-viitteet
     Get Text    body    *=    article1.bib
 
@@ -60,7 +60,7 @@ Can Generate BibTeX for Multiple References
     Check Checkbox    input[name="remove"][value="article:1"]
     Check Checkbox    input[name="remove"][value="article:2"]
     Click    button >> text=Generoi BibTeX
-    Get Title    ==    bibtex
+    Get Text    body    *=    Valitut viitteet tallennettiin .bib-tiedostoiksi. Lataa tiedosto tästä:
     Get Text    body    *=    article1.bib
     Get Text    body    *=    article2.bib
 
@@ -82,5 +82,4 @@ Can Generate BibTeX Without Selecting References
     Click    button >> text=Lisää viite
     Get Title    ==    references
     Click    button >> text=Generoi BibTeX
-    Get Title    ==    bibtex
     Get Text    body    *=    Valitse ensin viitteet, jotka haluat tallentaa BibTeX-tiedostoiksi.

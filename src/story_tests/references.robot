@@ -7,7 +7,6 @@ Suite Teardown    Close Browser
 *** Test Cases ***
 
 # Hyväksymisehdot:
-# Hyväksymisehdot:
 # 1. Käyttäjä voi avata yksittäisen viitteen omalle sivulleen.
 # 2. Viitteen omalla sivulla näytetään viitteen otsikko.
 # 3. Viitteen omalla sivulla näytetään viitteen tyyppi.
